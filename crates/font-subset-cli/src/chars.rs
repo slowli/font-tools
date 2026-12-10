@@ -107,6 +107,7 @@ fn parse_escaped_char(src: &str, chars: &mut CharIndices<'_>) -> anyhow::Result<
 mod tests {
     use super::*;
 
+    #[allow(clippy::single_range_in_vec_init)] // false positive
     #[test]
     fn parsing_char_sets() {
         let set: CharSet = "a".parse().unwrap();

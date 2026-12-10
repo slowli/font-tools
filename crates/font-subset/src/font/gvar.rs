@@ -437,7 +437,7 @@ mod tests {
                 .get(glyph_id, axis_count, shared_tuples_count)
                 .unwrap()
             {
-                assert!(!data.all_bytes.is_empty());
+                assert_ne!(data.all_bytes, []);
                 for &(offset, idx) in &data.tuple_refs {
                     let read_idx_bytes = &data.all_bytes[offset..offset + 2];
                     let read_idx = u16::from_be_bytes(read_idx_bytes.try_into().unwrap());
