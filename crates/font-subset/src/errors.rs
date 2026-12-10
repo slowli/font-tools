@@ -1,9 +1,7 @@
+use alloc::{format, string::String, vec, vec::Vec};
 use core::{fmt, ops};
 
-use crate::{
-    TableTag,
-    alloc::{String, Vec, format, vec},
-};
+use crate::TableTag;
 
 /// Kind of a font [`ParseError`].
 #[derive(Debug)]
@@ -135,8 +133,7 @@ impl fmt::Display for ParseErrorKind {
     }
 }
 
-#[cfg(feature = "std")]
-impl std::error::Error for ParseErrorKind {}
+impl core::error::Error for ParseErrorKind {}
 
 macro_rules! check_exact {
     ($val:ident, $expected:expr) => {
@@ -145,7 +142,7 @@ macro_rules! check_exact {
         } else {
             Err($crate::ParseErrorKind::UnexpectedValue {
                 name: ::core::stringify!($val),
-                expected: $crate::alloc::ToString::to_string(&$expected),
+                expected: alloc::string::ToString::to_string(&$expected),
                 actual: u32::from($val),
             })
         }
@@ -172,8 +169,7 @@ impl fmt::Display for ParseError {
     }
 }
 
-#[cfg(feature = "std")]
-impl std::error::Error for ParseError {}
+impl core::error::Error for ParseError {}
 
 impl ParseError {
     pub(crate) fn missing_table(tag: TableTag) -> Self {
@@ -248,8 +244,7 @@ impl fmt::Display for Warning {
     }
 }
 
-#[cfg(feature = "std")]
-impl std::error::Error for Warning {}
+impl core::error::Error for Warning {}
 
 impl Warning {
     /// Returns the kind of this warning.
@@ -285,8 +280,7 @@ impl IntoIterator for Warnings {
     }
 }
 
-#[cfg(feature = "std")]
-impl std::error::Error for Warnings {}
+impl core::error::Error for Warnings {}
 
 impl Warnings {
     pub(crate) fn empty() -> Self {

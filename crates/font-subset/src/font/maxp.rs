@@ -1,7 +1,8 @@
+use alloc::vec::Vec;
+
 use super::Cursor;
 use crate::{
     ParseError, TableTag,
-    alloc::Vec,
     write::{VecExt, WriteTable},
 };
 

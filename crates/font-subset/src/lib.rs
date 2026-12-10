@@ -47,12 +47,6 @@
 //!
 //! # Crate features
 //!
-//! ## `std`
-//!
-//! *(On by default)*
-//!
-//! Enables `std`-specific functionality, such as `Error` trait implementations for error types.
-//!
 //! ## `woff2`
 //!
 //! *(Off by default)*
@@ -137,10 +131,12 @@
 //! # Ok::<_, font_subset::ParseError>(())
 //! ```
 
-#![cfg_attr(not(feature = "std"), no_std)]
+#![cfg_attr(not(test), no_std)]
 // Documentation settings.
 #![cfg_attr(docsrs, feature(doc_cfg))]
 #![doc(html_root_url = "https://docs.rs/font-subset/0.1.0")]
+
+extern crate alloc;
 
 #[macro_use]
 mod errors;
@@ -151,21 +147,6 @@ mod subset;
 #[cfg(test)]
 mod testonly;
 mod write;
-
-mod alloc {
-    #[cfg(not(feature = "std"))]
-    extern crate alloc as std;
-
-    pub(crate) use std::{
-        borrow::Cow,
-        boxed::Box,
-        collections::{BTreeMap, BTreeSet},
-        format,
-        string::{String, ToString},
-        vec,
-        vec::Vec,
-    };
-}
 
 #[cfg(feature = "woff2")]
 pub use crate::font::Woff2Reader;

@@ -1,5 +1,6 @@
 //! OpenType parsing logic.
 
+use alloc::{borrow::Cow, boxed::Box, collections::BTreeSet, format, vec::Vec};
 use core::{fmt, mem, ops};
 
 #[cfg(feature = "woff2")]
@@ -27,7 +28,6 @@ pub use self::{
 };
 use self::{hhea::HorizontalGlyphStats, types::BoundingBox};
 use crate::{
-    alloc::{BTreeSet, Box, Cow, Vec, format},
     errors::{ParseError, ParseErrorKind, Warnings},
     font::gvar::GvarTable,
     subset::FontSubset,

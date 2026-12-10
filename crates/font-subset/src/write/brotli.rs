@@ -1,9 +1,10 @@
 //! Brotli compression support.
 
+use alloc::vec::Vec;
 use core::ops;
 
 use super::FontWriter;
-use crate::{alloc::Vec, utils::brotli};
+use crate::utils::brotli;
 
 struct TableDataReader<'a> {
     writer: &'a FontWriter,

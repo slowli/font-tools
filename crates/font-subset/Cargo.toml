@@ -34,9 +34,7 @@ name = "integration"
 required-features = ["woff2"]
 
 [features]
-default = ["std"]
-# Enables `std`-specific functionality, such as `Error` trait implementations for error types.
-std = []
+default = []
 # Enables logging / tracing.
 tracing = ["dep:tracing"]
 # Enables writing fonts in the WOFF2 format.

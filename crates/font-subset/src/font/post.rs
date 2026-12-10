@@ -1,9 +1,10 @@
 //! `post` table processing.
 
+use alloc::vec::Vec;
+
 use super::types::Cursor;
 use crate::{
     TableTag,
-    alloc::Vec,
     write::{VecExt, WriteTable},
 };
 

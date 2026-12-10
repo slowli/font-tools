@@ -1,8 +1,12 @@
+use alloc::{
+    collections::{BTreeMap, BTreeSet},
+    vec,
+    vec::Vec,
+};
 use core::ops;
 
 use crate::{
     ParseError, TableTag,
-    alloc::{BTreeMap, BTreeSet, Vec, vec},
     font::{
         CmapTable, Font, GlyfTable, Glyph, GlyphWithMetrics, HmtxTable, LocaTable,
         VariableFontTables,

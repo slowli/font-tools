@@ -1,11 +1,11 @@
 //! `htmx` table support.
 
+use alloc::{format, vec::Vec};
 use core::iter;
 
 use super::{Cursor, GlyphWithMetrics};
 use crate::{
     ParseError, ParseErrorKind, TableTag,
-    alloc::{Vec, format},
     utils::Either,
     write::{VecExt, WriteTable},
 };

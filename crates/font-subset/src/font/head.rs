@@ -1,9 +1,10 @@
 //! `head` table parsing.
 
+use alloc::vec::Vec;
+
 use super::types::{BoundingBox, Cursor, LongDateTime, OffsetFormat};
 use crate::{
     ParseError, ParseErrorKind, TableTag,
-    alloc::Vec,
     font::GlyphWithMetrics,
     write::{VecExt, WriteTable},
 };
