@@ -1,7 +1,7 @@
 //! WOFF2 font parsing.
 
 use super::{Cursor, Font};
-use crate::{alloc::Vec, utils::brotli, ParseError, ParseErrorKind, TableTag};
+use crate::{ParseError, ParseErrorKind, TableTag, alloc::Vec, utils::brotli};
 
 impl Cursor<'_> {
     fn read_u8(&mut self) -> Result<u8, ParseError> {

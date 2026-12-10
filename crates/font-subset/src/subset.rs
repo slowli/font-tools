@@ -1,12 +1,12 @@
 use core::ops;
 
 use crate::{
-    alloc::{vec, BTreeMap, BTreeSet, Vec},
+    ParseError, TableTag,
+    alloc::{BTreeMap, BTreeSet, Vec, vec},
     font::{
         CmapTable, Font, GlyfTable, Glyph, GlyphWithMetrics, HmtxTable, LocaTable,
         VariableFontTables,
     },
-    ParseError, TableTag,
 };
 
 /// Subset of a [`Font`] produced by removing some of its glyphs and related data.

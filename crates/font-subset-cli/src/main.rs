@@ -16,7 +16,7 @@ use font_subset::{EmbeddingPermissions, Font, FontCategory, FontReader, Variatio
 
 use crate::{
     chars::CharSet,
-    ui::{Checkbox, HorizontalBar, DIMMED, SECTION, VAL},
+    ui::{Checkbox, DIMMED, HorizontalBar, SECTION, VAL},
 };
 
 mod chars;
@@ -243,11 +243,11 @@ impl Cli {
 
         if let Some(license) = naming.license {
             print!("{SECTION}License:{SECTION:#} {license}");
-            if let Some(url) = naming.license_url {
-                if !license.contains(url) {
-                    // No need to mention the URL if it's already in the license text
-                    print!(", {url}");
-                }
+            if let Some(url) = naming.license_url
+                && !license.contains(url)
+            {
+                // No need to mention the URL if it's already in the license text
+                print!(", {url}");
             }
             println!();
         } else if let Some(url) = naming.license_url {
@@ -298,7 +298,9 @@ impl Cli {
             let units_per_em = f64::from(metrics.units_per_em);
             let asc = f64::from(metrics.ascent) / units_per_em;
             let desc = f64::from(metrics.descent) / units_per_em;
-            print!("{SECTION}Metrics:{SECTION:#} {VAL}{asc:.3}em{VAL:#} ascent, {VAL}{desc:.3}em{VAL:#} descent");
+            print!(
+                "{SECTION}Metrics:{SECTION:#} {VAL}{asc:.3}em{VAL:#} ascent, {VAL}{desc:.3}em{VAL:#} descent"
+            );
             if let Some(width) = metrics.monospace_advance_width {
                 let width = f64::from(width) / units_per_em;
                 println!(", {VAL}{width:.3}em{VAL:#} width");

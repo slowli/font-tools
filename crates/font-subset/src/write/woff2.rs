@@ -4,8 +4,8 @@ use core::iter;
 
 use super::{FontWriter, TableRecord, VecExt as _};
 use crate::{
-    alloc::{vec, Vec},
     Font, TableTag,
+    alloc::{Vec, vec},
 };
 
 fn uint_base128_len(val: u32) -> usize {
@@ -117,10 +117,10 @@ impl FontWriter {
 #[cfg(test)]
 mod tests {
     use assert_matches::assert_matches;
-    use test_casing::{test_casing, Product};
+    use test_casing::{Product, test_casing};
 
     use super::*;
-    use crate::{font::Cursor, testonly::TestFont, ParseErrorKind, Woff2Reader};
+    use crate::{ParseErrorKind, Woff2Reader, font::Cursor, testonly::TestFont};
 
     #[test]
     fn base128_encoding() {

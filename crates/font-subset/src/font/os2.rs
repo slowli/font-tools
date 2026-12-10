@@ -4,9 +4,9 @@ use core::{fmt, ops};
 
 use super::types::Cursor;
 use crate::{
+    ParseError, ParseErrorKind, TableTag,
     alloc::Vec,
     write::{VecExt, WriteTable},
-    ParseError, ParseErrorKind, TableTag,
 };
 
 /// Basic font face category.
@@ -96,7 +96,7 @@ impl UsagePermissions {
                         name: "usage_permissions",
                         expected: "one of 0, 2, 4, or 8".into(),
                         actual: raw_embedding.into(),
-                    })
+                    });
                 }
             };
 

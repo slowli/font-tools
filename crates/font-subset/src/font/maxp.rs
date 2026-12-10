@@ -1,8 +1,8 @@
 use super::Cursor;
 use crate::{
+    ParseError, TableTag,
     alloc::Vec,
     write::{VecExt, WriteTable},
-    ParseError, TableTag,
 };
 
 #[derive(Debug, Clone, Copy)]

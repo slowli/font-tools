@@ -4,10 +4,10 @@ use core::iter;
 
 use super::{Cursor, GlyphWithMetrics};
 use crate::{
-    alloc::{format, Vec},
+    ParseError, ParseErrorKind, TableTag,
+    alloc::{Vec, format},
     utils::Either,
     write::{VecExt, WriteTable},
-    ParseError, ParseErrorKind, TableTag,
 };
 
 #[derive(Debug, Clone)]

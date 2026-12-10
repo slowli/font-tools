@@ -2,9 +2,9 @@
 
 use super::{Cursor, GlyphWithMetrics};
 use crate::{
+    ParseError, TableTag,
     alloc::Vec,
     write::{VecExt, WriteTable},
-    ParseError, TableTag,
 };
 
 #[derive(Debug)]

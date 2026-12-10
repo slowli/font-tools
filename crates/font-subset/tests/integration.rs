@@ -13,9 +13,9 @@ use allsorts::{binary::read::ReadScope, font::MatchingPresentation, font_data::F
 use font_subset::{
     FileFormat, Font, FontReader, OpenTypeReader, TableTag, VariationAxisTag, Woff2Reader,
 };
-use test_casing::{test_casing, Product};
+use test_casing::{Product, test_casing};
 
-use crate::testonly::{TestCharSubset, TestFont, SUBSET_CHARS};
+use crate::testonly::{SUBSET_CHARS, TestCharSubset, TestFont};
 
 #[path = "../src/testonly.rs"]
 mod testonly;

@@ -1,8 +1,8 @@
 use core::{fmt, ops};
 
 use crate::{
-    alloc::{format, vec, String, Vec},
     TableTag,
+    alloc::{String, Vec, format, vec},
 };
 
 /// Kind of a font [`ParseError`].
@@ -318,11 +318,7 @@ impl Warnings {
     ///
     /// Returns `Err(_)` if there's at least one warning.
     pub fn into_result(self) -> Result<(), Self> {
-        if self.0.is_empty() {
-            Ok(())
-        } else {
-            Err(self)
-        }
+        if self.0.is_empty() { Ok(()) } else { Err(self) }
     }
 }
 

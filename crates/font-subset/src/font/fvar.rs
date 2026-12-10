@@ -1,13 +1,13 @@
 //! `fvar` table processing.
 
 use super::{
-    types::{Cursor, Fixed},
     NameTable,
+    types::{Cursor, Fixed},
 };
 use crate::{
+    ParseError, TableTag,
     alloc::{String, Vec},
     write::{VecExt, WriteTable},
-    ParseError, TableTag,
 };
 
 /// Tag of a [`VariationAxis`].
@@ -174,7 +174,7 @@ impl WriteTable for FvarTable<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{testonly::TestFont, OpenTypeReader, TableTag};
+    use crate::{OpenTypeReader, TableTag, testonly::TestFont};
 
     #[test]
     fn reading_fvar_table_with_2_axes() {

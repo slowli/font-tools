@@ -2,9 +2,9 @@
 
 use super::types::Cursor;
 use crate::{
+    ParseError, ParseErrorKind, TableTag, VariationAxis, VariationAxisTag,
     alloc::Vec,
     write::{VecExt, WriteTable},
-    ParseError, ParseErrorKind, TableTag, VariationAxis, VariationAxisTag,
 };
 
 #[derive(Debug, Clone, Copy)]
@@ -65,7 +65,7 @@ impl<'a> StatTable<'a> {
                         name: "minor_version",
                         expected: "0, 1 or 2".into(),
                         actual: minor_version.into(),
-                    })
+                    });
                 }
             })
         })?;
@@ -192,7 +192,7 @@ mod tests {
     use test_casing::test_casing;
 
     use super::*;
-    use crate::{font::FvarTable, testonly::TestFont, OpenTypeReader};
+    use crate::{OpenTypeReader, font::FvarTable, testonly::TestFont};
 
     #[test_casing(3, TestFont::VAR)]
     fn full_table_roundtrip(font: TestFont) {

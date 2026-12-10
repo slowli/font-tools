@@ -3,9 +3,9 @@
 use core::iter;
 
 use crate::{
-    alloc::{vec, Vec},
-    font::Cursor,
     Font, TableTag,
+    alloc::{Vec, vec},
+    font::Cursor,
 };
 
 #[cfg(feature = "woff2")]

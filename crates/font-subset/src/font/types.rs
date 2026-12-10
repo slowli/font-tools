@@ -4,7 +4,7 @@ use core::{fmt, ops};
 
 #[cfg(doc)]
 use crate::Font;
-use crate::{alloc::Vec, write::VecExt, ParseError, ParseErrorKind};
+use crate::{ParseError, ParseErrorKind, alloc::Vec, write::VecExt};
 
 /// 4-byte tag of an OpenType font table.
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]

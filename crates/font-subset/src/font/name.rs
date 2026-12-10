@@ -4,9 +4,9 @@ use core::{cmp, ops};
 
 use super::Cursor;
 use crate::{
+    ParseError, ParseErrorKind, TableTag,
     alloc::{BTreeMap, String, Vec},
     write::{VecExt, WriteTable},
-    ParseError, ParseErrorKind, TableTag,
 };
 
 #[derive(Debug, Clone, Copy)]
@@ -205,10 +205,10 @@ impl<'a> NameTable<'a> {
         self.all_bytes = None;
         if modify_version {
             let version = self.parsed_names.get_mut(&NameRecord::VERSION_ID);
-            if let Some(version) = version {
-                if !version.ends_with(VERSION_APPENDIX) {
-                    version.push_str(VERSION_APPENDIX);
-                }
+            if let Some(version) = version
+                && !version.ends_with(VERSION_APPENDIX)
+            {
+                version.push_str(VERSION_APPENDIX);
             }
         }
     }
@@ -305,7 +305,7 @@ mod tests {
     use test_casing::test_casing;
 
     use super::*;
-    use crate::{testonly::TestFont, OpenTypeReader};
+    use crate::{OpenTypeReader, testonly::TestFont};
 
     #[test]
     fn interning_strings() {
