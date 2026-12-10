@@ -1,12 +1,12 @@
 use std::borrow::Cow;
 
 use allsorts::{binary::read::ReadScope, font_data::FontData, tables::FontTableProvider};
-use test_casing::{test_casing, Product};
+use test_casing::{Product, test_casing};
 
 use super::*;
 use crate::{
-    testonly::{TestCharSubset, TestFont, SUBSET_CHARS},
     OpenTypeReader,
+    testonly::{SUBSET_CHARS, TestCharSubset, TestFont},
 };
 
 impl Font<'_> {

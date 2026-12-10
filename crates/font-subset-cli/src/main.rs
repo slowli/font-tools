@@ -10,13 +10,13 @@ use std::{
 use anstream::{print, println};
 use anstyle::{AnsiColor, Color, Style};
 use anyhow::Context;
-use chrono::{TimeZone, Utc};
 use clap::{Args, Parser, Subcommand, ValueEnum};
 use font_subset::{EmbeddingPermissions, Font, FontCategory, FontReader, VariationAxis};
+use jiff::Timestamp;
 
 use crate::{
     chars::CharSet,
-    ui::{Checkbox, HorizontalBar, DIMMED, SECTION, VAL},
+    ui::{Checkbox, DIMMED, HorizontalBar, SECTION, VAL},
 };
 
 mod chars;
@@ -169,6 +169,12 @@ impl FontFormat {
 }
 
 impl Cli {
+    /// Formats UTC timestamps like "2014-07-03 15:09:40 UTC".
+    fn format_timestamp(ts: Timestamp) -> String {
+        let s = ts.to_string();
+        s.replace('T', " ").replace('Z', " UTC")
+    }
+
     fn run(self) -> anyhow::Result<()> {
         match self.command {
             CliCommand::Info { verbose, path } => {
@@ -226,16 +232,22 @@ impl Cli {
         let created_at = font
             .created_at()
             .as_unix_timestamp()
-            .and_then(|ts| Utc.timestamp_opt(ts, 0).single());
+            .and_then(|ts| Timestamp::new(ts, 0).ok());
         if let Some(created_at) = created_at {
-            print!("{SECTION}Created at:{SECTION:#} {created_at}");
+            print!(
+                "{SECTION}Created at:{SECTION:#} {}",
+                Self::format_timestamp(created_at)
+            );
 
             let modified_at = font
                 .modified_at()
                 .as_unix_timestamp()
-                .and_then(|ts| Utc.timestamp_opt(ts, 0).single());
+                .and_then(|ts| Timestamp::new(ts, 0).ok());
             if let Some(modified_at) = modified_at {
-                println!(", {SECTION}modified at:{SECTION:#} {modified_at}");
+                println!(
+                    ", {SECTION}modified at:{SECTION:#} {}",
+                    Self::format_timestamp(modified_at)
+                );
             } else {
                 println!();
             }
@@ -243,11 +255,11 @@ impl Cli {
 
         if let Some(license) = naming.license {
             print!("{SECTION}License:{SECTION:#} {license}");
-            if let Some(url) = naming.license_url {
-                if !license.contains(url) {
-                    // No need to mention the URL if it's already in the license text
-                    print!(", {url}");
-                }
+            if let Some(url) = naming.license_url
+                && !license.contains(url)
+            {
+                // No need to mention the URL if it's already in the license text
+                print!(", {url}");
             }
             println!();
         } else if let Some(url) = naming.license_url {
@@ -298,7 +310,9 @@ impl Cli {
             let units_per_em = f64::from(metrics.units_per_em);
             let asc = f64::from(metrics.ascent) / units_per_em;
             let desc = f64::from(metrics.descent) / units_per_em;
-            print!("{SECTION}Metrics:{SECTION:#} {VAL}{asc:.3}em{VAL:#} ascent, {VAL}{desc:.3}em{VAL:#} descent");
+            print!(
+                "{SECTION}Metrics:{SECTION:#} {VAL}{asc:.3}em{VAL:#} ascent, {VAL}{desc:.3}em{VAL:#} descent"
+            );
             if let Some(width) = metrics.monospace_advance_width {
                 let width = f64::from(width) / units_per_em;
                 println!(", {VAL}{width:.3}em{VAL:#} width");

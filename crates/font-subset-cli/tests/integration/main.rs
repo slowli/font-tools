@@ -9,9 +9,9 @@ use std::{
 };
 
 use term_transcript::{
+    ShellOptions,
     svg::{self, Template, TemplateOptions},
     test::{MatchKind, TestConfig},
-    ShellOptions,
 };
 
 use crate::subsetter::SimpleSubsetter;

@@ -1,10 +1,10 @@
 //! `gvar` table.
 
 use crate::{
-    alloc::{format, BTreeMap, BTreeSet, Vec},
+    ParseError, ParseErrorKind, TableTag,
+    alloc::{BTreeMap, BTreeSet, Vec, format},
     font::{Cursor, OffsetFormat},
     write::{VecExt, WriteTable},
-    ParseError, ParseErrorKind, TableTag,
 };
 
 #[derive(Debug, Clone)]
@@ -387,10 +387,10 @@ impl WriteTable for GvarTable<'_> {
 mod tests {
     use std::collections::HashSet;
 
-    use test_casing::{test_casing, Product};
+    use test_casing::{Product, test_casing};
 
     use super::*;
-    use crate::{font::MaxpTable, testonly::TestFont, OpenTypeReader, TableTag};
+    use crate::{OpenTypeReader, TableTag, font::MaxpTable, testonly::TestFont};
 
     impl PartialEq for GlyphVariationData<'_> {
         fn eq(&self, other: &Self) -> bool {
@@ -437,7 +437,7 @@ mod tests {
                 .get(glyph_id, axis_count, shared_tuples_count)
                 .unwrap()
             {
-                assert!(!data.all_bytes.is_empty());
+                assert_ne!(data.all_bytes, []);
                 for &(offset, idx) in &data.tuple_refs {
                     let read_idx_bytes = &data.all_bytes[offset..offset + 2];
                     let read_idx = u16::from_be_bytes(read_idx_bytes.try_into().unwrap());

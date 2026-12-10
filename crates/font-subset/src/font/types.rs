@@ -4,7 +4,7 @@ use core::{fmt, ops};
 
 #[cfg(doc)]
 use crate::Font;
-use crate::{alloc::Vec, write::VecExt, ParseError, ParseErrorKind};
+use crate::{ParseError, ParseErrorKind, alloc::Vec, write::VecExt};
 
 /// 4-byte tag of an OpenType font table.
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
@@ -397,17 +397,16 @@ impl OffsetFormat {
 
 #[cfg(test)]
 mod tests {
-    use chrono::{TimeZone, Utc};
+    use jiff::tz::TimeZone;
 
     use super::*;
 
     #[test]
     fn timestamp_conversion_is_correct() {
-        let ts = Utc
-            .with_ymd_and_hms(1904, 1, 1, 0, 0, 0)
-            .unwrap()
-            .timestamp();
-        assert_eq!(ts, LongDateTime::EPOCH_TS);
+        let ts = TimeZone::UTC
+            .to_timestamp(jiff::civil::datetime(1904, 1, 1, 0, 0, 0, 0))
+            .unwrap();
+        assert_eq!(ts.as_second(), LongDateTime::EPOCH_TS);
 
         let unix_ts = LongDateTime(-LongDateTime::EPOCH_TS)
             .as_unix_timestamp()

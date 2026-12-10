@@ -2,9 +2,9 @@
 
 use super::types::Cursor;
 use crate::{
+    TableTag,
     alloc::Vec,
     write::{VecExt, WriteTable},
-    TableTag,
 };
 
 #[derive(Debug, Clone, Copy)]

@@ -2,10 +2,10 @@
 
 use super::types::{BoundingBox, Cursor, LongDateTime, OffsetFormat};
 use crate::{
+    ParseError, ParseErrorKind, TableTag,
     alloc::Vec,
     font::GlyphWithMetrics,
     write::{VecExt, WriteTable},
-    ParseError, ParseErrorKind, TableTag,
 };
 
 #[derive(Debug, Clone, Copy)]

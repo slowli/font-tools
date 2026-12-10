@@ -4,10 +4,10 @@ use core::ops;
 
 use super::{Cursor, OffsetFormat};
 use crate::{
+    ParseError, ParseErrorKind, TableTag,
     alloc::Vec,
     utils::Either,
     write::{VecExt, WriteTable},
-    ParseError, ParseErrorKind, TableTag,
 };
 
 #[derive(Debug, Clone)]

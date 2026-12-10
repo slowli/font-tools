@@ -1,6 +1,6 @@
 //! Shared `brotli`-related functionality.
 
-use crate::alloc::{vec, Box, Vec};
+use crate::alloc::{Box, Vec, vec};
 
 #[derive(Debug)]
 struct Slice<'a>(&'a [u8]);

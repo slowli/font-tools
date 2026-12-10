@@ -2,9 +2,9 @@
 
 use super::types::{BoundingBox, Cursor};
 use crate::{
+    ParseError, TableTag,
     alloc::Vec,
     write::{VecExt, WriteTable},
-    ParseError, TableTag,
 };
 
 #[derive(Debug, Clone)]
@@ -251,7 +251,7 @@ mod tests {
     use test_casing::test_casing;
 
     use super::*;
-    use crate::{testonly::TestFont, Font};
+    use crate::{Font, testonly::TestFont};
 
     #[test_casing(5, TestFont::ALL)]
     fn computed_offsets_are_correct(font: TestFont) {

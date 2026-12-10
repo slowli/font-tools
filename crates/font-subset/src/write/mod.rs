@@ -3,9 +3,9 @@
 use core::iter;
 
 use crate::{
-    alloc::{vec, Vec},
-    font::Cursor,
     Font, TableTag,
+    alloc::{Vec, vec},
+    font::Cursor,
 };
 
 #[cfg(feature = "woff2")]
@@ -153,7 +153,7 @@ impl FontWriter {
         with(&mut self.table_data);
         let length = self.table_data.len() - offset;
         // Pad the table heap to a 4-byte boundary.
-        if length % 4 > 0 {
+        if !length.is_multiple_of(4) {
             let zero_padding = 4 - length % 4;
             self.table_data.extend(iter::repeat_n(0_u8, zero_padding));
         }

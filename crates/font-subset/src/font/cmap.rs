@@ -4,11 +4,11 @@ use core::{mem, ops};
 
 use super::Cursor;
 use crate::{
-    alloc::{format, Vec},
-    errors::ParseErrorKind,
-    utils::{next_char_code, Either},
-    write::{VecExt, WriteTable},
     ParseError, TableTag,
+    alloc::{Vec, format},
+    errors::ParseErrorKind,
+    utils::{Either, next_char_code},
+    write::{VecExt, WriteTable},
 };
 
 fn u16_to_char(raw: u16) -> Result<char, ParseErrorKind> {
@@ -96,17 +96,14 @@ impl<'a> SegmentDeltas<'a> {
                         expected: "0xffff for the last segment".into(),
                         actual: raw.into(),
                     });
-                } else if let Some(segment) = prev_segment {
-                    if ch <= segment.end_code {
-                        return Err(ParseErrorKind::UnexpectedValue {
-                            name: "start_code",
-                            expected: format!(
-                                ">= end_code of previous segment ({})",
-                                segment.end_code
-                            ),
-                            actual: raw.into(),
-                        });
-                    }
+                } else if let Some(segment) = prev_segment
+                    && ch <= segment.end_code
+                {
+                    return Err(ParseErrorKind::UnexpectedValue {
+                        name: "start_code",
+                        expected: format!(">= end_code of previous segment ({})", segment.end_code),
+                        actual: raw.into(),
+                    });
                 }
                 Ok(ch)
             })?;
@@ -286,17 +283,17 @@ impl SegmentedCoverage {
             let prev_group = groups.last();
             let start_char_code = cursor.read_u32_checked(|raw| {
                 let ch = u32_to_char(raw)?;
-                if let Some(group) = prev_group {
-                    if ch <= group.end_char_code {
-                        return Err(ParseErrorKind::UnexpectedValue {
-                            name: "start_char_code",
-                            expected: format!(
-                                ">= end_char_code of previous group ({})",
-                                group.end_char_code
-                            ),
-                            actual: raw,
-                        });
-                    }
+                if let Some(group) = prev_group
+                    && ch <= group.end_char_code
+                {
+                    return Err(ParseErrorKind::UnexpectedValue {
+                        name: "start_char_code",
+                        expected: format!(
+                            ">= end_char_code of previous group ({})",
+                            group.end_char_code
+                        ),
+                        actual: raw,
+                    });
                 }
                 Ok(ch)
             })?;
@@ -605,7 +602,7 @@ impl WriteTable for CmapTable<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{font::MaxpTable, testonly::TestFont, OpenTypeReader};
+    use crate::{OpenTypeReader, font::MaxpTable, testonly::TestFont};
 
     #[test]
     fn parsing_cmap() {

@@ -140,6 +140,7 @@ mod tests {
         assert_eq!(next_char_code(char::MAX), None);
     }
 
+    #[allow(clippy::single_range_in_vec_init)] // false positive
     #[test]
     fn concatenating_ranges() {
         let concat: Vec<_> = RangeConcat::new(['a'..='a'].into_iter()).collect();

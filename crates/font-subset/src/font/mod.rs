@@ -27,7 +27,7 @@ pub use self::{
 };
 use self::{hhea::HorizontalGlyphStats, types::BoundingBox};
 use crate::{
-    alloc::{format, BTreeSet, Box, Cow, Vec},
+    alloc::{BTreeSet, Box, Cow, Vec, format},
     errors::{ParseError, ParseErrorKind, Warnings},
     font::gvar::GvarTable,
     subset::FontSubset,
@@ -117,7 +117,7 @@ impl<'a> OpenTypeReader<'a> {
     }
 
     fn aligned_checksum(cursor: &Cursor<'_>) -> Result<u32, ParseError> {
-        if cursor.offset() % 4 != 0 {
+        if !cursor.offset().is_multiple_of(4) {
             return Err(cursor.err(ParseErrorKind::UnalignedTable));
         }
         Ok(Font::checksum(cursor.bytes()))
@@ -711,7 +711,7 @@ mod tests {
     use test_casing::test_casing;
 
     use super::*;
-    use crate::{testonly::TestFont, WarningKind};
+    use crate::{WarningKind, testonly::TestFont};
 
     #[test_casing(5, TestFont::ALL)]
     fn reading_font(font: TestFont) {
