@@ -1,11 +1,11 @@
 //! OS/2 table parsing.
 
+use alloc::vec::Vec;
 use core::{fmt, ops};
 
 use super::types::Cursor;
 use crate::{
     ParseError, ParseErrorKind, TableTag,
-    alloc::Vec,
     write::{VecExt, WriteTable},
 };
 

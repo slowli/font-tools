@@ -1,9 +1,10 @@
 //! `Glyph` and related types.
 
+use alloc::vec::Vec;
+
 use super::types::{BoundingBox, Cursor};
 use crate::{
     ParseError, TableTag,
-    alloc::Vec,
     write::{VecExt, WriteTable},
 };
 

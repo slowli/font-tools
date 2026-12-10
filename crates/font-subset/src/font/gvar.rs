@@ -1,8 +1,13 @@
 //! `gvar` table.
 
+use alloc::{
+    collections::{BTreeMap, BTreeSet},
+    format,
+    vec::Vec,
+};
+
 use crate::{
     ParseError, ParseErrorKind, TableTag,
-    alloc::{BTreeMap, BTreeSet, Vec, format},
     font::{Cursor, OffsetFormat},
     write::{VecExt, WriteTable},
 };
@@ -385,8 +390,6 @@ impl WriteTable for GvarTable<'_> {
 
 #[cfg(test)]
 mod tests {
-    use std::collections::HashSet;
-
     use test_casing::{Product, test_casing};
 
     use super::*;
@@ -430,7 +433,7 @@ mod tests {
         assert!(shared_tuples_count > 1);
         let glyph_count = table.variation_data.glyph_count();
 
-        let mut referenced_shared_tuples = HashSet::new();
+        let mut referenced_shared_tuples = BTreeSet::new();
         for glyph_id in 0..glyph_count {
             if let Some(data) = table
                 .variation_data
@@ -448,7 +451,7 @@ mod tests {
         }
         assert_eq!(
             referenced_shared_tuples,
-            (0..shared_tuples_count).collect::<HashSet<_>>()
+            (0..shared_tuples_count).collect::<BTreeSet<_>>()
         );
     }
 

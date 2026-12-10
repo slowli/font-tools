@@ -1,12 +1,10 @@
 //! High-level WOFF2 serialization logic.
 
+use alloc::{vec, vec::Vec};
 use core::iter;
 
 use super::{FontWriter, TableRecord, VecExt as _};
-use crate::{
-    Font, TableTag,
-    alloc::{Vec, vec},
-};
+use crate::{Font, TableTag};
 
 fn uint_base128_len(val: u32) -> usize {
     if val == 0 {

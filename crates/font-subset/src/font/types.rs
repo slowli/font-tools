@@ -1,10 +1,11 @@
 //! Basic types for font parsing.
 
+use alloc::vec::Vec;
 use core::{fmt, ops};
 
 #[cfg(doc)]
 use crate::Font;
-use crate::{ParseError, ParseErrorKind, alloc::Vec, write::VecExt};
+use crate::{ParseError, ParseErrorKind, write::VecExt};
 
 /// 4-byte tag of an OpenType font table.
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]

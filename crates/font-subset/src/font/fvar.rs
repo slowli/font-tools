@@ -1,12 +1,13 @@
 //! `fvar` table processing.
 
+use alloc::{string::String, vec::Vec};
+
 use super::{
     NameTable,
     types::{Cursor, Fixed},
 };
 use crate::{
     ParseError, TableTag,
-    alloc::{String, Vec},
     write::{VecExt, WriteTable},
 };
 

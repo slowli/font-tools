@@ -1,12 +1,9 @@
 //! Logic for serializing `FontSubset`s in OpenType format.
 
+use alloc::{vec, vec::Vec};
 use core::iter;
 
-use crate::{
-    Font, TableTag,
-    alloc::{Vec, vec},
-    font::Cursor,
-};
+use crate::{Font, TableTag, font::Cursor};
 
 #[cfg(feature = "woff2")]
 mod brotli;

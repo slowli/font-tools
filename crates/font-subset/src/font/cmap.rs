@@ -1,11 +1,11 @@
 //! `cmap` table processing.
 
+use alloc::{format, vec::Vec};
 use core::{mem, ops};
 
 use super::Cursor;
 use crate::{
     ParseError, TableTag,
-    alloc::{Vec, format},
     errors::ParseErrorKind,
     utils::{Either, next_char_code},
     write::{VecExt, WriteTable},

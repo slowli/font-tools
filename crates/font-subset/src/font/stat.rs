@@ -1,9 +1,10 @@
 //! `STAT` table handling.
 
+use alloc::vec::Vec;
+
 use super::types::Cursor;
 use crate::{
     ParseError, ParseErrorKind, TableTag, VariationAxis, VariationAxisTag,
-    alloc::Vec,
     write::{VecExt, WriteTable},
 };
 
@@ -200,7 +201,7 @@ mod tests {
         let stat_cursor = reader.table(TableTag::STAT);
         let stat = StatTable::parse(stat_cursor).unwrap();
 
-        let mut buffer = vec![];
+        let mut buffer = Vec::new();
         stat.write_to_vec(&mut buffer);
         assert_eq!(buffer, stat_cursor.bytes());
     }
@@ -219,7 +220,7 @@ mod tests {
         );
 
         stat.subset(fvar.axes());
-        let mut buffer = vec![];
+        let mut buffer = Vec::new();
         stat.write_to_vec(&mut buffer);
 
         let restored_stat = StatTable::parse(Cursor::new(&buffer)).unwrap();

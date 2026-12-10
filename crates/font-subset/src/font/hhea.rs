@@ -1,9 +1,10 @@
 //! `hhea` table support.
 
+use alloc::vec::Vec;
+
 use super::{Cursor, GlyphWithMetrics};
 use crate::{
     ParseError, TableTag,
-    alloc::Vec,
     write::{VecExt, WriteTable},
 };
 

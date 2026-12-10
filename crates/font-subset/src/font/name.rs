@@ -1,11 +1,11 @@
 //! `name` table.
 
+use alloc::{collections::BTreeMap, string::String, vec::Vec};
 use core::{cmp, ops};
 
 use super::Cursor;
 use crate::{
     ParseError, ParseErrorKind, TableTag,
-    alloc::{BTreeMap, String, Vec},
     write::{VecExt, WriteTable},
 };
 
@@ -343,7 +343,7 @@ mod tests {
         let original_names = name.parsed_names.clone();
 
         name.subset(false);
-        let mut buffer = vec![];
+        let mut buffer = Vec::new();
         name.write_to_vec(&mut buffer);
         let subset_name = NameTable::parse(Cursor::new(&buffer), &[]).unwrap();
         assert_eq!(subset_name.parsed_names, original_names);
@@ -361,7 +361,7 @@ mod tests {
             Some("3.111; subset w/ font-subset 0.1.0")
         );
 
-        let mut buffer = vec![];
+        let mut buffer = Vec::new();
         name.write_to_vec(&mut buffer);
         let subset_name = NameTable::parse(Cursor::new(&buffer), &[]).unwrap();
 
