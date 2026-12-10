@@ -10,9 +10,9 @@ use std::{
 use anstream::{print, println};
 use anstyle::{AnsiColor, Color, Style};
 use anyhow::Context;
-use chrono::{TimeZone, Utc};
 use clap::{Args, Parser, Subcommand, ValueEnum};
 use font_subset::{EmbeddingPermissions, Font, FontCategory, FontReader, VariationAxis};
+use jiff::Timestamp;
 
 use crate::{
     chars::CharSet,
@@ -169,6 +169,12 @@ impl FontFormat {
 }
 
 impl Cli {
+    /// Formats UTC timestamps like "2014-07-03 15:09:40 UTC".
+    fn format_timestamp(ts: Timestamp) -> String {
+        let s = ts.to_string();
+        s.replace('T', " ").replace('Z', " UTC")
+    }
+
     fn run(self) -> anyhow::Result<()> {
         match self.command {
             CliCommand::Info { verbose, path } => {
@@ -226,16 +232,22 @@ impl Cli {
         let created_at = font
             .created_at()
             .as_unix_timestamp()
-            .and_then(|ts| Utc.timestamp_opt(ts, 0).single());
+            .and_then(|ts| Timestamp::new(ts, 0).ok());
         if let Some(created_at) = created_at {
-            print!("{SECTION}Created at:{SECTION:#} {created_at}");
+            print!(
+                "{SECTION}Created at:{SECTION:#} {}",
+                Self::format_timestamp(created_at)
+            );
 
             let modified_at = font
                 .modified_at()
                 .as_unix_timestamp()
-                .and_then(|ts| Utc.timestamp_opt(ts, 0).single());
+                .and_then(|ts| Timestamp::new(ts, 0).ok());
             if let Some(modified_at) = modified_at {
-                println!(", {SECTION}modified at:{SECTION:#} {modified_at}");
+                println!(
+                    ", {SECTION}modified at:{SECTION:#} {}",
+                    Self::format_timestamp(modified_at)
+                );
             } else {
                 println!();
             }

@@ -15,8 +15,8 @@ description = "OpenType font subsetting CLI"
 anstream.workspace = true
 anstyle.workspace = true
 anyhow.workspace = true
-chrono.workspace = true
 clap = { workspace = true, features = ["derive", "wrap_help"] }
+jiff.workspace = true
 tracing-subscriber = { workspace = true, features = ["env-filter"], optional = true }
 
 font-subset = { workspace = true, features = ["woff2"] }
