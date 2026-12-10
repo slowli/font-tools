@@ -358,7 +358,7 @@ mod tests {
         name.subset(true);
         assert_eq!(
             name.parsed().version(),
-            Some("3.111; subset w/ font-subset 0.1.0")
+            Some("3.111; subset w/ font-subset 0.2.0")
         );
 
         let mut buffer = Vec::new();
@@ -367,11 +367,11 @@ mod tests {
 
         assert_eq!(
             subset_name.parsed_names[&NameRecord::VERSION_ID],
-            "Version 3.111; subset w/ font-subset 0.1.0"
+            "Version 3.111; subset w/ font-subset 0.2.0"
         );
         assert_eq!(
             subset_name.parsed().version(),
-            Some("3.111; subset w/ font-subset 0.1.0")
+            Some("3.111; subset w/ font-subset 0.2.0")
         );
     }
 }
