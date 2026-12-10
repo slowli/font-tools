@@ -117,7 +117,7 @@ impl<'a> OpenTypeReader<'a> {
     }
 
     fn aligned_checksum(cursor: &Cursor<'_>) -> Result<u32, ParseError> {
-        if cursor.offset() % 4 != 0 {
+        if !cursor.offset().is_multiple_of(4) {
             return Err(cursor.err(ParseErrorKind::UnalignedTable));
         }
         Ok(Font::checksum(cursor.bytes()))

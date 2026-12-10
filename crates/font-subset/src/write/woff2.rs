@@ -74,7 +74,7 @@ impl FontWriter {
             .map(TableRecord::woff2_len)
             .sum::<usize>();
         let mut file_len = Self::WOFF2_HEADER_LEN + tables_len + compressed_data.len();
-        if file_len % 4 != 0 {
+        if !file_len.is_multiple_of(4) {
             file_len += 4 - file_len % 4;
         }
 
