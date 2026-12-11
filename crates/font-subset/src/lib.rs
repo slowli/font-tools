@@ -134,7 +134,7 @@
 #![cfg_attr(not(test), no_std)]
 // Documentation settings.
 #![cfg_attr(docsrs, feature(doc_cfg))]
-#![doc(html_root_url = "https://docs.rs/font-subset/0.1.0")]
+#![doc(html_root_url = "https://docs.rs/font-subset/0.2.0")]
 
 extern crate alloc;
 

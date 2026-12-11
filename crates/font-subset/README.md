@@ -6,7 +6,7 @@
 ![no_std tested](https://img.shields.io/badge/no__std-tested-green.svg)
 
 **Documentation:** [![Docs.rs](https://docs.rs/font-subset/badge.svg)](https://docs.rs/font-subset/)
-[![crate docs (master)](https://img.shields.io/badge/master-yellow.svg?label=docs)](https://slowli.github.io/font-tools/font_subset/)
+[![crate docs (main)](https://img.shields.io/badge/main-yellow.svg?label=docs)](https://slowli.github.io/font-tools/font_subset/)
 
 This is a simple, no-std-compatible library that provides OpenType font *subsetting*, i.e.,
 retaining only glyphs and other related data that correspond to specific chars. The subset can then be
@@ -44,7 +44,7 @@ Add this to your `Crate.toml`:
 
 ```toml
 [dependencies]
-font-subset = "0.1.0"
+font-subset = "0.2.0"
 ```
 
 ### Subsetting
